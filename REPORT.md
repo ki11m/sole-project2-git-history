@@ -72,7 +72,13 @@ GitHub 工程师 Derrick Stolee 在 Linux 内核仓库的 `drivers/gpu/drm/i915/
 
 ## 6. 从空目录复跑与结论
 
-两次实验均于 2026 年 11 月 30 日在同一台机器完成。第二次使用全新的工作目录，重新下载 Git 对象、重建索引，并通过仓库入口 `WORK_DIR=.work/replay sh reproduce.sh results/repeat` 执行相同的八轮实验。两次共 1,024 条正式请求，逐字节校验全部通过；16 个路径的参考摘要和过滤器计数也逐项相同。[复跑环境](results/repeat/run.json) · [复跑正确性记录](results/repeat/verification.json)
+两次实验均于 2026 年 11 月 30 日在同一台机器完成。第二次使用全新的工作目录，重新下载 Git 对象、重建索引，并通过仓库入口执行相同的八轮实验。两次共 1,024 条正式请求，逐字节校验全部通过；16 个路径的参考摘要和过滤器计数也逐项相同。[复跑环境](results/repeat/run.json) · [复跑正确性记录](results/repeat/verification.json)
+
+在已克隆的仓库根目录运行以下命令，即可再次从空目录下载数据。工作目录建在当前仓库所在磁盘，本次测量自动写入新的 `reruns/` 子目录。
+
+```sh
+mkdir -p .work && WORK_DIR="$(mktemp -d .work/replay.XXXXXX)" sh reproduce.sh
+```
 
 | 指标 | 首次测量 | 从空目录复跑 |
 | --- | ---: | ---: |

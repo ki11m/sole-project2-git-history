@@ -47,4 +47,6 @@ python3 summarize.py reruns/manual
 
 ## AI 辅助说明
 
-本项目使用 OpenAI Codex 协助选择工作负载、编写脚本、执行本机实验、检查原始数据和撰写报告。全部测量由仓库内的 Git 和 Python 命令产生。复现和验证过程无需模型、API 密钥或付费服务。
+项目在 macOS 27.0（Apple M2）上使用 ChatGPT 桌面客户端 26.1120.50957 中的 OpenAI Codex，随附的 Codex CLI 版本为 `0.171.0-alpha.13.2`。作者向 Codex 提供了课程要求和选题约束。Codex 据此选择 Git 工作负载、设计四组对照、编写并执行脚本、核对原始数据并起草研究报告。
+
+性能测量由 Git 2.47.0 和 Python 3.13.0 标准库在本机执行。复现入口 `sh reproduce.sh` 直接调用已提交的脚本，所有请求、配置、执行顺序和校验规则均可查看。复现实验无需安装 Codex、调用模型或配置 API 密钥。[测量环境及参数](results/run.json)
