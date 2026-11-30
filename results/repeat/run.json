@@ -1,0 +1,56 @@
+{
+  "tag": "curl-8_10_1",
+  "commit": "7eb8c048470ed2cc14dca75be9c1cdae7ac8498b",
+  "rounds": 8,
+  "paths": 16,
+  "workers": [
+    1,
+    4
+  ],
+  "round_orders": [
+    [
+      "serial",
+      "bloom",
+      "combined",
+      "parallel"
+    ],
+    [
+      "bloom",
+      "parallel",
+      "serial",
+      "combined"
+    ],
+    [
+      "parallel",
+      "combined",
+      "bloom",
+      "serial"
+    ],
+    [
+      "combined",
+      "serial",
+      "parallel",
+      "bloom"
+    ]
+  ],
+  "warmup_batches_per_condition": 1,
+  "path_order_seed_plus_round": 20241214,
+  "git": "git version 2.47.0",
+  "host": {
+    "os": "Darwin",
+    "kernel_release": "27.0.0",
+    "machine": "arm64",
+    "logical_cpus": 8,
+    "python": "3.13.0",
+    "os_version": "27.0",
+    "cpu_model": "Apple M2",
+    "physical_cpus": 8,
+    "memory_bytes": 8589934592,
+    "perf_level_count": 2
+  },
+  "timer": "time.perf_counter_ns",
+  "batch_arrival": "all paths ready before executor creation",
+  "service_ms": "worker start to Git completion and captured stdout",
+  "response_ms": "batch arrival to individual Git completion and captured stdout",
+  "cpu_ms": "completed child Git processes, excludes Python driver"
+}

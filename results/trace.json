@@ -1,0 +1,242 @@
+[
+  {
+    "bloom": false,
+    "path": "lib/url.c",
+    "statistics": null
+  },
+  {
+    "bloom": false,
+    "path": "lib/http.c",
+    "statistics": null
+  },
+  {
+    "bloom": false,
+    "path": "lib/transfer.c",
+    "statistics": null
+  },
+  {
+    "bloom": false,
+    "path": "lib/ftp.c",
+    "statistics": null
+  },
+  {
+    "bloom": false,
+    "path": "lib/doh.c",
+    "statistics": null
+  },
+  {
+    "bloom": false,
+    "path": "lib/vtls/openssl.c",
+    "statistics": null
+  },
+  {
+    "bloom": false,
+    "path": "src/tool_operate.c",
+    "statistics": null
+  },
+  {
+    "bloom": false,
+    "path": "src/tool_getparam.c",
+    "statistics": null
+  },
+  {
+    "bloom": false,
+    "path": "include/curl/curl.h",
+    "statistics": null
+  },
+  {
+    "bloom": false,
+    "path": "CMakeLists.txt",
+    "statistics": null
+  },
+  {
+    "bloom": false,
+    "path": "configure.ac",
+    "statistics": null
+  },
+  {
+    "bloom": false,
+    "path": "tests/runtests.pl",
+    "statistics": null
+  },
+  {
+    "bloom": false,
+    "path": "tests/data/test1",
+    "statistics": null
+  },
+  {
+    "bloom": false,
+    "path": "docs/KNOWN_BUGS",
+    "statistics": null
+  },
+  {
+    "bloom": false,
+    "path": "docs/cmdline-opts/retry.md",
+    "statistics": null
+  },
+  {
+    "bloom": false,
+    "path": "docs/examples/simple.c",
+    "statistics": null
+  },
+  {
+    "bloom": true,
+    "path": "lib/url.c",
+    "statistics": {
+      "filter_not_present": 0,
+      "maybe": 1845,
+      "definitely_not": 31377,
+      "false_positive": 36
+    }
+  },
+  {
+    "bloom": true,
+    "path": "lib/http.c",
+    "statistics": {
+      "filter_not_present": 0,
+      "maybe": 13646,
+      "definitely_not": 19560,
+      "false_positive": 12607
+    }
+  },
+  {
+    "bloom": true,
+    "path": "lib/transfer.c",
+    "statistics": {
+      "filter_not_present": 0,
+      "maybe": 900,
+      "definitely_not": 32306,
+      "false_positive": 38
+    }
+  },
+  {
+    "bloom": true,
+    "path": "lib/ftp.c",
+    "statistics": {
+      "filter_not_present": 0,
+      "maybe": 1415,
+      "definitely_not": 31792,
+      "false_positive": 451
+    }
+  },
+  {
+    "bloom": true,
+    "path": "lib/doh.c",
+    "statistics": {
+      "filter_not_present": 0,
+      "maybe": 1671,
+      "definitely_not": 31514,
+      "false_positive": 1572
+    }
+  },
+  {
+    "bloom": true,
+    "path": "lib/vtls/openssl.c",
+    "statistics": {
+      "filter_not_present": 0,
+      "maybe": 579,
+      "definitely_not": 32607,
+      "false_positive": 9
+    }
+  },
+  {
+    "bloom": true,
+    "path": "src/tool_operate.c",
+    "statistics": {
+      "filter_not_present": 0,
+      "maybe": 536,
+      "definitely_not": 32649,
+      "false_positive": 38
+    }
+  },
+  {
+    "bloom": true,
+    "path": "src/tool_getparam.c",
+    "statistics": {
+      "filter_not_present": 0,
+      "maybe": 359,
+      "definitely_not": 32826,
+      "false_positive": 22
+    }
+  },
+  {
+    "bloom": true,
+    "path": "include/curl/curl.h",
+    "statistics": {
+      "filter_not_present": 0,
+      "maybe": 770,
+      "definitely_not": 32415,
+      "false_positive": 8
+    }
+  },
+  {
+    "bloom": true,
+    "path": "CMakeLists.txt",
+    "statistics": {
+      "filter_not_present": 0,
+      "maybe": 741,
+      "definitely_not": 32445,
+      "false_positive": 235
+    }
+  },
+  {
+    "bloom": true,
+    "path": "configure.ac",
+    "statistics": {
+      "filter_not_present": 0,
+      "maybe": 4968,
+      "definitely_not": 28218,
+      "false_positive": 3861
+    }
+  },
+  {
+    "bloom": true,
+    "path": "tests/runtests.pl",
+    "statistics": {
+      "filter_not_present": 0,
+      "maybe": 901,
+      "definitely_not": 32284,
+      "false_positive": 44
+    }
+  },
+  {
+    "bloom": true,
+    "path": "tests/data/test1",
+    "statistics": {
+      "filter_not_present": 0,
+      "maybe": 29,
+      "definitely_not": 33156,
+      "false_positive": 13
+    }
+  },
+  {
+    "bloom": true,
+    "path": "docs/KNOWN_BUGS",
+    "statistics": {
+      "filter_not_present": 0,
+      "maybe": 456,
+      "definitely_not": 32733,
+      "false_positive": 15
+    }
+  },
+  {
+    "bloom": true,
+    "path": "docs/cmdline-opts/retry.md",
+    "statistics": {
+      "filter_not_present": 0,
+      "maybe": 33,
+      "definitely_not": 33152,
+      "false_positive": 32
+    }
+  },
+  {
+    "bloom": true,
+    "path": "docs/examples/simple.c",
+    "statistics": {
+      "filter_not_present": 0,
+      "maybe": 36,
+      "definitely_not": 33149,
+      "false_positive": 17
+    }
+  }
+]

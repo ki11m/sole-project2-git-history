@@ -1,0 +1,73 @@
+{
+  "reference": "git log, core.commitGraph=false; full untruncated ordered stdout",
+  "measured_request_outputs_compared": 512,
+  "warmup_request_outputs_compared": 64,
+  "diagnostic_request_outputs_compared": 32,
+  "mismatches": 0,
+  "paths": {
+    "lib/url.c": {
+      "commits": 1807,
+      "sha256": "5d9354981fcb9c136825fb1bd2621d6ca7cb44fe3653a56f180cceb3c7cc4a64"
+    },
+    "lib/http.c": {
+      "commits": 1038,
+      "sha256": "32347e4b79ff09f5f304f6dc55f166bed848d1ffe2ad7bd9850df39c604ba790"
+    },
+    "lib/transfer.c": {
+      "commits": 860,
+      "sha256": "96e904d7c551493338d3ab2e15619e144981c38da4e35030b142eec755f2c59b"
+    },
+    "lib/ftp.c": {
+      "commits": 962,
+      "sha256": "db6d032e8678f9f59e079d6edbe415afc12c8de29604562e1e6d496aa12f5de1"
+    },
+    "lib/doh.c": {
+      "commits": 99,
+      "sha256": "974ad53ac8102162731f7045aed5a2ecbfda0731af93f966eda1fe2f332b7bcd"
+    },
+    "lib/vtls/openssl.c": {
+      "commits": 569,
+      "sha256": "9080b172c4468f48e8b7a5f8f9a5e2b2be15f8937ccb510e3dc694cd375d9eb9"
+    },
+    "src/tool_operate.c": {
+      "commits": 498,
+      "sha256": "d4d9c57ec949fa1d428e92bf1127455a18bfb51e6cc158f3be7d52428635b66a"
+    },
+    "src/tool_getparam.c": {
+      "commits": 337,
+      "sha256": "b0c01cce706d7b021eb2bb37b6fff597785c9934a9683f11ba36e1b7bb004005"
+    },
+    "include/curl/curl.h": {
+      "commits": 762,
+      "sha256": "ebf628e6b3bdf464099cd11eca4fb3e48e0c22e26686217f15e5e5331ee42484"
+    },
+    "CMakeLists.txt": {
+      "commits": 505,
+      "sha256": "61fe9df66a701c52e81f97011b2ef7f135e1608728c4eedfbb2d66af21726ad5"
+    },
+    "configure.ac": {
+      "commits": 1106,
+      "sha256": "039c23baee1725447eeabf401ba347babad280143a7545560f104c3b6d383b30"
+    },
+    "tests/runtests.pl": {
+      "commits": 856,
+      "sha256": "1023a13c1ff8f1db28caa1fb15b56bdeb1a69c582ad2503d47651527de6123e0"
+    },
+    "tests/data/test1": {
+      "commits": 16,
+      "sha256": "3fc9c70e007d9dd899fff3086da39d5da57040810ec8d2c758504bb3fd7417f9"
+    },
+    "docs/KNOWN_BUGS": {
+      "commits": 440,
+      "sha256": "33b28e2fe3093895cb4c3dc1fbf2c824d8dcd7d8919831eb3be4d96ce251b988"
+    },
+    "docs/cmdline-opts/retry.md": {
+      "commits": 1,
+      "sha256": "c7157eb35ade2ab4d1a5efb77d83f5fdf7cf864e7f8a7abc50d4b1bc4d1104fe"
+    },
+    "docs/examples/simple.c": {
+      "commits": 19,
+      "sha256": "a9576d83ea46f34c68316af84e928177070160abeb33a82b59b1bc237f2ae870"
+    }
+  }
+}

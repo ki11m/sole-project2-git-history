@@ -1,0 +1,16 @@
+lib/url.c
+lib/http.c
+lib/transfer.c
+lib/ftp.c
+lib/doh.c
+lib/vtls/openssl.c
+src/tool_operate.c
+src/tool_getparam.c
+include/curl/curl.h
+CMakeLists.txt
+configure.ac
+tests/runtests.pl
+tests/data/test1
+docs/KNOWN_BUGS
+docs/cmdline-opts/retry.md
+docs/examples/simple.c

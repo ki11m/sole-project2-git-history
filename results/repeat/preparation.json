@@ -1,0 +1,46 @@
+{
+  "source": "https://github.com/curl/curl.git",
+  "tag": "curl-8_10_1",
+  "tag_object": "3f4e2f161b3cd6fccfac6a73c14a862f130a48f4",
+  "commit": "7eb8c048470ed2cc14dca75be9c1cdae7ac8498b",
+  "commit_count": 33259,
+  "shallow": false,
+  "git": "git version 2.47.0",
+  "plain_graph": {
+    "bytes": 1996652,
+    "build_seconds": 0.198696,
+    "chunks": [
+      "OIDF",
+      "OIDL",
+      "CDAT",
+      "GDA2"
+    ],
+    "sha256": "67b3ce12fc1774e38d84d4106683be8ceac60e710b993ee22926b1a2d2ee5ca7"
+  },
+  "bloom_graph": {
+    "bytes": 2329694,
+    "build_seconds": 1.206558,
+    "chunks": [
+      "OIDF",
+      "OIDL",
+      "CDAT",
+      "GDA2",
+      "BIDX",
+      "BDAT"
+    ],
+    "sha256": "6132f836349bff9c6ecf8ad6e30f603e6258003a4111809aec37c97a7adbc5fe"
+  },
+  "switch_check": {
+    "path": "lib/mqtt.c",
+    "matches": 58,
+    "trace2_bloom": {
+      "false": null,
+      "true": {
+        "filter_not_present": 0,
+        "maybe": 334,
+        "definitely_not": 32851,
+        "false_positive": 276
+      }
+    }
+  }
+}
