@@ -33,6 +33,22 @@ ORDERS = (
     ("combined", "serial", "parallel", "bloom"),
 )
 SEED = 20241214
+DEPTH_LIMITS = {"full": None, "recent20": 20}
+
+
+def batch_order(index, compare_depths):
+    # Keep both depths adjacent. The second four rounds reverse each depth pair,
+    # placing each of the eight combinations in every absolute position once.
+    schedule = []
+    for slot, name in enumerate(ORDERS[index % len(ORDERS)], 1):
+        depths = ["full"]
+        if compare_depths:
+            depths.append("recent20")
+            if (index + slot - 1 + index // 4) % 2:
+                depths.reverse()
+        for depth in depths:
+            schedule.append((depth, name, slot))
+    return schedule
 
 
 def git_env():
@@ -48,13 +64,13 @@ def git_env():
     }
 
 
-def history_cmd(repo, path, bloom, graph=True):
+def history_cmd(repo, path, bloom, graph=True, limit=None):
     return [
         "git", "-C", str(repo), "--no-pager", "--literal-pathspecs",
         "-c", f"core.commitGraph={str(graph).lower()}",
         "-c", f"commitGraph.readChangedPaths={str(bloom).lower()}",
         "log", "--format=%H", "--no-color", "--no-notes", "--no-show-signature",
-        REVISION, "--", path,
+        *(["-n", str(limit)] if limit is not None else []), REVISION, "--", path,
     ]
 
 
@@ -65,7 +81,7 @@ def run(cmd, env):
     return result
 
 
-def reference_outputs(repo, paths, env):
+def reference_outputs(repo, paths, env, limit):
     included = run(["git", "-C", str(repo), "ls-tree", "-rz", "--name-only",
                     REVISION, "--", *paths], env).stdout.decode().split("\0")
     missing = set(paths) - set(included)
@@ -73,19 +89,19 @@ def reference_outputs(repo, paths, env):
         raise ValueError(f"Paths missing at {TAG}: {sorted(missing)}")
     expected = {}
     for path in paths:
-        data = run(history_cmd(repo, path, bloom=False, graph=False), env).stdout
+        data = run(history_cmd(repo, path, bloom=False, graph=False, limit=limit), env).stdout
         if not re.fullmatch(rb"(?:[0-9a-f]{40}\n)+", data):
             raise ValueError(f"Invalid or empty history for {path}")
         expected[path] = data
     return expected
 
 
-def trace_filters(repo, expected, env):
+def trace_filters(repo, expected, env, limit):
     records = []
     trace_env = dict(env, GIT_TRACE2_EVENT="1")
     for bloom in (False, True):
         for path, reference in expected.items():
-            proc = run(history_cmd(repo, path, bloom), trace_env)
+            proc = run(history_cmd(repo, path, bloom, limit=limit), trace_env)
             if proc.stdout != reference:
                 raise ValueError(f"Trace run returned different history for {path}")
             stats = None
@@ -102,19 +118,19 @@ def trace_filters(repo, expected, env):
     return records
 
 
-def timed_history(repo, path, bloom, env):
+def timed_history(repo, path, bloom, env, limit):
     start = time.perf_counter_ns()
-    data = run(history_cmd(repo, path, bloom), env).stdout
+    data = run(history_cmd(repo, path, bloom, limit=limit), env).stdout
     finish = time.perf_counter_ns()
     return start, finish, data
 
 
-def batch(repo, path_order, name, env, expected, round_no, slot):
+def batch(repo, path_order, name, env, expected, round_no, slot, limit):
     workers, bloom = CONFIGS[name]
     cpu_before = resource.getrusage(resource.RUSAGE_CHILDREN)
     arrived = time.perf_counter_ns()
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = [pool.submit(timed_history, repo, path, bloom, env) for path in path_order]
+        futures = [pool.submit(timed_history, repo, path, bloom, env, limit) for path in path_order]
         outputs = [f.result() for f in futures]
     elapsed = time.perf_counter_ns() - arrived
     cpu_after = resource.getrusage(resource.RUSAGE_CHILDREN)
@@ -173,14 +189,56 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def check_prefixes(full, recent):
+    # Check the native limited-query oracle itself before trusting it in any mode.
+    limit = DEPTH_LIMITS["recent20"]
+    digests = {}
+    for path, entire_output in full.items():
+        prefix = b"".join(entire_output.splitlines(keepends=True)[:limit])
+        if recent[path] != prefix:
+            raise ValueError(f"Graph-free limited history differs from full prefix: {path}")
+        digests[path] = hashlib.sha256(prefix).hexdigest()
+    return {"limit": limit, "checked_paths": len(full), "mismatches": 0, "sha256": digests}
+
+
+def write_measurement(directory, run_info, batches, requests, traces, expected, prefix_check):
+    reference = "git log, core.commitGraph=false; full untruncated ordered stdout"
+    if run_info.get("query_depth") == "recent20":
+        reference = "git log -n 20, core.commitGraph=false; complete ordered stdout"
+    verification = {
+        "reference": reference,
+        "measured_request_outputs_compared": len(requests),
+        "warmup_request_outputs_compared": len(expected) * len(CONFIGS),
+        "diagnostic_request_outputs_compared": len(traces),
+        "mismatches": 0,
+        "paths": {p: {"commits": data.count(b"\n"), "sha256": hashlib.sha256(data).hexdigest()}
+                  for p, data in expected.items()},
+    }
+    if prefix_check is not None:
+        verification["prefix_check"] = prefix_check
+    directory.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=directory) as tmp:
+        staging = Path(tmp)
+        write_csv(staging / "batches.csv", batches)
+        write_csv(staging / "requests.csv", requests)
+        write_json(staging / "trace.json", traces)
+        write_json(staging / "verification.json", verification)
+        write_json(staging / "run.json", run_info)
+        for file in sorted(staging.iterdir()):
+            file.replace(directory / file.name)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, default=ROOT / ".work")
     parser.add_argument("--out", type=Path, default=ROOT / ".work/measurement")
     parser.add_argument("--rounds", type=int, default=8, help="positive multiple of 4")
+    parser.add_argument("--compare-depths", action="store_true",
+                        help="pair full and recent-20 queries (multiple of 8 rounds)")
     args = parser.parse_args()
-    if args.rounds < 4 or args.rounds % 4:
-        parser.error("--rounds must be a positive multiple of 4")
+    block = 8 if args.compare_depths else 4
+    if args.rounds < block or args.rounds % block:
+        parser.error(f"--rounds must be a positive multiple of {block}")
 
     repo = (args.work / "curl.git").resolve()
     paths = (ROOT / "paths.txt").read_text().splitlines()
@@ -197,21 +255,30 @@ def main():
         raise ValueError("Single-file commit graph missing; run prepare.py")
 
     print("Validating reference queries and collecting Trace2 diagnostics...", flush=True)
-    expected = reference_outputs(repo, paths, env)
-    traces = trace_filters(repo, expected, env)
-    for slot, name in enumerate(ORDERS[0], 1):
-        batch(repo, paths, name, env, expected, 0, slot)
+    depths = list(DEPTH_LIMITS) if args.compare_depths else ["full"]
+    expected = {d: reference_outputs(repo, paths, env, DEPTH_LIMITS[d]) for d in depths}
+    prefix_check = None
+    if args.compare_depths:
+        prefix_check = check_prefixes(expected["full"], expected["recent20"])
+    traces = {d: trace_filters(repo, expected[d], env, DEPTH_LIMITS[d]) for d in depths}
 
-    batches, requests = [], []
-    for index in range(args.rounds):
-        round_no = index + 1
+    warmup = batch_order(0, args.compare_depths)
+    for depth, name, slot in warmup:
+        batch(repo, paths, name, env, expected[depth], 0, slot, DEPTH_LIMITS[depth])
+
+    batches = {depth: [] for depth in depths}
+    requests = {depth: [] for depth in depths}
+    schedules = [batch_order(index, args.compare_depths) for index in range(args.rounds)]
+    for round_no, schedule in enumerate(schedules, 1):
         order = paths.copy()
         random.Random(SEED + round_no).shuffle(order)
-        for slot, name in enumerate(ORDERS[index % 4], 1):
-            row, request_rows = batch(repo, order, name, env, expected, round_no, slot)
-            batches.append(row)
-            requests.extend(request_rows)
-            print(f"Round {round_no}/{args.rounds} {name}: {row['qps']:.2f} queries/s",
+        for depth, name, slot in schedule:
+            row, request_rows = batch(repo, order, name, env, expected[depth], round_no,
+                                      slot, DEPTH_LIMITS[depth])
+            batches[depth].append(row)
+            requests[depth].extend(request_rows)
+            label = f"{depth}/{name}" if args.compare_depths else name
+            print(f"Round {round_no}/{args.rounds} {label}: {row['qps']:.2f} queries/s",
                   flush=True)
     run_info = {
         "tag": TAG, "commit": REVISION, "rounds": args.rounds, "paths": len(paths),
@@ -223,25 +290,20 @@ def main():
         "response_ms": "batch arrival to individual Git completion and captured stdout",
         "cpu_ms": "completed child Git processes, excludes Python driver",
     }
-    verification = {
-        "reference": "git log, core.commitGraph=false; full untruncated ordered stdout",
-        "measured_request_outputs_compared": len(requests),
-        "warmup_request_outputs_compared": len(paths) * len(CONFIGS),
-        "diagnostic_request_outputs_compared": len(traces),
-        "mismatches": 0,
-        "paths": {p: {"commits": data.count(b"\n"), "sha256": hashlib.sha256(data).hexdigest()}
-                  for p, data in expected.items()},
-    }
-    args.out.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=args.out) as tmp:
-        staging = Path(tmp)
-        write_csv(staging / "batches.csv", batches)
-        write_csv(staging / "requests.csv", requests)
-        write_json(staging / "trace.json", traces)
-        write_json(staging / "verification.json", verification)
-        write_json(staging / "run.json", run_info)
-        for file in sorted(staging.iterdir()):
-            file.replace(args.out / file.name)
+    for depth in depths:
+        details = run_info.copy()
+        directory = args.out
+        if args.compare_depths:
+            directory = args.out / depth
+            details.update(
+                query_depth=depth, max_count=DEPTH_LIMITS[depth],
+                slot_definition="1-based position of the condition within this query depth",
+                paired_warmup_order=[f"{d}/{name}" for d, name, _ in warmup],
+                paired_round_orders=[[f"{d}/{name}" for d, name, _ in schedule]
+                                     for schedule in schedules],
+            )
+        write_measurement(directory, details, batches[depth], requests[depth], traces[depth],
+                          expected[depth], prefix_check)
 
 
 if __name__ == "__main__":

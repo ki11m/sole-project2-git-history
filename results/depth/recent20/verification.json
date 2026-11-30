@@ -1,0 +1,96 @@
+{
+  "reference": "git log -n 20, core.commitGraph=false; complete ordered stdout",
+  "measured_request_outputs_compared": 512,
+  "warmup_request_outputs_compared": 64,
+  "diagnostic_request_outputs_compared": 32,
+  "mismatches": 0,
+  "paths": {
+    "lib/url.c": {
+      "commits": 20,
+      "sha256": "99582dd2257cea667b464eb2595b5d3c0bae999536d71f2c5f8fa8e4fea015dd"
+    },
+    "lib/http.c": {
+      "commits": 20,
+      "sha256": "e33a8e4735ad0f16b452c7b7543b2ef3e0532aab53f76dd0cf5d30aa5d654c6a"
+    },
+    "lib/transfer.c": {
+      "commits": 20,
+      "sha256": "d886203e7ff3874d6a758e88140dd53849121627f16bf451672ed82639892a25"
+    },
+    "lib/ftp.c": {
+      "commits": 20,
+      "sha256": "312e68438473183d40624cbddd692b684f43ec98d0829d4d8ab15de6a29e6209"
+    },
+    "lib/doh.c": {
+      "commits": 20,
+      "sha256": "e45dff1f1851931bdf8b8a4efbc1b3041fb721d4badf1597120be966998cca2b"
+    },
+    "lib/vtls/openssl.c": {
+      "commits": 20,
+      "sha256": "b1ee3dd1e1d35383933abc4a7192fe30e42fe5cfce4181c79d4584a141de9cbe"
+    },
+    "src/tool_operate.c": {
+      "commits": 20,
+      "sha256": "51405bd0b292d336bda02c84e082aa3042c5f106864f7511099827438da0761b"
+    },
+    "src/tool_getparam.c": {
+      "commits": 20,
+      "sha256": "500d0ed29fea850b1245b3442c09c7b541fc93c9f5c1d3cc0e3db6c04d904a47"
+    },
+    "include/curl/curl.h": {
+      "commits": 20,
+      "sha256": "f29222715f1ba22c855826de6b70134f0fa4377c3dd6a829a19546433774c05b"
+    },
+    "CMakeLists.txt": {
+      "commits": 20,
+      "sha256": "1f2aba470c2a050475bf54b5c4f888318ccf018b6791b5fd89afe7e9d5bc0f4b"
+    },
+    "configure.ac": {
+      "commits": 20,
+      "sha256": "b5320c4b6841e8e7c40c50063604aa61acc4b660b47f295482cc22632ad989d6"
+    },
+    "tests/runtests.pl": {
+      "commits": 20,
+      "sha256": "199ac67959d15a41df5a16ea6260d9c1e9d41ef21d1e6ec3cb5e9ffe6ad00ee4"
+    },
+    "tests/data/test1": {
+      "commits": 16,
+      "sha256": "3fc9c70e007d9dd899fff3086da39d5da57040810ec8d2c758504bb3fd7417f9"
+    },
+    "docs/KNOWN_BUGS": {
+      "commits": 20,
+      "sha256": "60b0d0024f76c3927fcef6a57e64fec8621872a150a91fe1ff61b50c37520cd1"
+    },
+    "docs/cmdline-opts/retry.md": {
+      "commits": 1,
+      "sha256": "c7157eb35ade2ab4d1a5efb77d83f5fdf7cf864e7f8a7abc50d4b1bc4d1104fe"
+    },
+    "docs/examples/simple.c": {
+      "commits": 19,
+      "sha256": "a9576d83ea46f34c68316af84e928177070160abeb33a82b59b1bc237f2ae870"
+    }
+  },
+  "prefix_check": {
+    "limit": 20,
+    "checked_paths": 16,
+    "mismatches": 0,
+    "sha256": {
+      "lib/url.c": "99582dd2257cea667b464eb2595b5d3c0bae999536d71f2c5f8fa8e4fea015dd",
+      "lib/http.c": "e33a8e4735ad0f16b452c7b7543b2ef3e0532aab53f76dd0cf5d30aa5d654c6a",
+      "lib/transfer.c": "d886203e7ff3874d6a758e88140dd53849121627f16bf451672ed82639892a25",
+      "lib/ftp.c": "312e68438473183d40624cbddd692b684f43ec98d0829d4d8ab15de6a29e6209",
+      "lib/doh.c": "e45dff1f1851931bdf8b8a4efbc1b3041fb721d4badf1597120be966998cca2b",
+      "lib/vtls/openssl.c": "b1ee3dd1e1d35383933abc4a7192fe30e42fe5cfce4181c79d4584a141de9cbe",
+      "src/tool_operate.c": "51405bd0b292d336bda02c84e082aa3042c5f106864f7511099827438da0761b",
+      "src/tool_getparam.c": "500d0ed29fea850b1245b3442c09c7b541fc93c9f5c1d3cc0e3db6c04d904a47",
+      "include/curl/curl.h": "f29222715f1ba22c855826de6b70134f0fa4377c3dd6a829a19546433774c05b",
+      "CMakeLists.txt": "1f2aba470c2a050475bf54b5c4f888318ccf018b6791b5fd89afe7e9d5bc0f4b",
+      "configure.ac": "b5320c4b6841e8e7c40c50063604aa61acc4b660b47f295482cc22632ad989d6",
+      "tests/runtests.pl": "199ac67959d15a41df5a16ea6260d9c1e9d41ef21d1e6ec3cb5e9ffe6ad00ee4",
+      "tests/data/test1": "3fc9c70e007d9dd899fff3086da39d5da57040810ec8d2c758504bb3fd7417f9",
+      "docs/KNOWN_BUGS": "60b0d0024f76c3927fcef6a57e64fec8621872a150a91fe1ff61b50c37520cd1",
+      "docs/cmdline-opts/retry.md": "c7157eb35ade2ab4d1a5efb77d83f5fdf7cf864e7f8a7abc50d4b1bc4d1104fe",
+      "docs/examples/simple.c": "a9576d83ea46f34c68316af84e928177070160abeb33a82b59b1bc237f2ae870"
+    }
+  }
+}
